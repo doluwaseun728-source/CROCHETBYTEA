@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — CROCHETBYTEA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #FAF5EE;
+      --cream-dark: #F0E6D8;
+      --burgundy: #5C0A1A;
+      --burgundy-deep: #3D0510;
+      --gold: #C59B5F;
+      --text-dark: #2B070E;
+      --text-muted: #6E474E;
+      --white: #FFFFFF;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.5;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+    /* LOGIN OVERLAY */
+    .login-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 1000;
+    }
+    .login-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 22px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      border: 1px solid rgba(92, 10, 26, 0.12);
+      box-shadow: 0 20px 50px rgba(92, 10, 26, 0.1);
+    }
+    .login-card h1 { color: var(--burgundy); font-size: 2rem; margin-bottom: 0.4rem; }
+    .login-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .login-card input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1.5px solid rgba(92, 10, 26, 0.25);
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+    .login-card input:focus { border-color: var(--burgundy); }
+    .error-msg { color: #b91c1c; font-size: 0.85rem; margin-bottom: 0.75rem; display: none; }
+
+    /* BUTTONS */
+    .btn {
+      background: var(--burgundy);
+      color: var(--cream);
+      border: none;
+      padding: 0.8rem 1.4rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .btn:hover { background: var(--burgundy-deep); }
+    .btn-full { width: 100%; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+    }
+    .btn-outline:hover { background: var(--burgundy); color: var(--cream); }
+    .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.78rem; border-radius: 8px; }
+    .btn-danger { background: #991b1b; }
+     /* DASHBOARD LAYOUT */
+    header {
+      background: var(--burgundy-deep);
+      color: var(--cream);
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { font-size: 1.55rem; letter-spacing: 1px; }
+    .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+    .header-actions a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    /* STATS ROW */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+    .stat-card {
+      background: var(--white);
+      padding: 1.35rem;
+      border-radius: 16px;
+      border: 1px solid rgba(92, 10, 26, 0.08);
+    }
+    .stat-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+    .stat-value { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 700; color: var(--burgundy); }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(92, 10, 26, 0.12);
+      padding-bottom: 0.85rem;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(92, 10, 26, 0.2);
+      color: var(--burgundy);
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+
+    /* ORDERS TABLE */
+    .panel {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 1.5rem;
+      border: 1px solid rgba(92, 10, 26, 0.08);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th {
+      padding: 0.85rem;
+      border-bottom: 1.5px solid var(--cream-dark);
+      color: var(--burgundy);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    td { padding: 0.9rem 0.85rem; border-bottom: 1px solid var(--cream-dark); }
+    select.status-select {
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      border: 1px solid rgba(92, 10, 26, 0.25);
+      background: var(--cream);
+      font-family: inherit;
+      font-weight: 500;
+      color: var(--burgundy);
+    }
+
+    /* PRODUCT FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(92, 10, 26, 0.22);
+      font-family: inherit;
+    }
+
+    @media (max-width: 700px) {
+  header {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tabs {
+    flex-wrap: wrap;
+  }
+  .panel {
+    padding: 1rem;
+  }
+  th, td {
+    padding: 0.7rem 0.5rem;
+    font-size: 0.82rem;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN PIN LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <h1>CROCHETBYTEA 🦋</h1>
+      <p>Enter Admin PIN to manage orders & catalog</p>
+      <input type="password" id="pinInput" placeholder="••••" maxlength="12" onkeydown="if(event.key==='Enter') login()">
+      <div class="error-msg" id="loginError">Incorrect PIN. Please try again.</div>
+      <button class="btn btn-full" onclick="login()">Unlock Dashboard</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <h1>CROCHETBYTEA Admin 🧶</h1>
+    <div class="header-actions">
+      <a href="index.html" target="_blank">View Storefront ↗</a>
+      <button class="btn btn-sm" style="background: var(--gold); color: var(--burgundy-deep);" onclick="logout()">Lock</button>
+    </div>
+  </header>
+  <main class="container">
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Logged Orders</div>
+        <div class="stat-value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Confirmation</div>
+        <div class="stat-value" id="statPending">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Confirmed / In Progress</div>
+        <div class="stat-value" id="statConfirmed">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Delivered Pieces</div>
+        <div class="stat-value" id="statDelivered">0</div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('orders', this)">WhatsApp Orders</button>
+      <button class="tab-btn" onclick="switchTab('products', this)">Manage Products & Prices</button>
+    </div>
+
+    <!-- ORDERS PANEL -->
+    <section id="ordersTab" class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <h2 style="font-size:1.6rem; color:var(--burgundy);">Recent WhatsApp Orders</h2>
+        <button class="btn btn-outline btn-sm" onclick="loadOrders()">↻ Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Options</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No orders logged yet.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PRODUCTS PANEL -->
+    <section id="productsTab" class="panel" style="display:none;">
+      <h2 style="font-size:1.6rem; color:var(--burgundy); margin-bottom:1rem;">Add New Crochet Piece</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Product Name *</label>
+          <input type="text" id="pName" placeholder="e.g. Burgundy Bolero Set">
+        </div>
+        <div class="form-group">
+          <label>Price *</label>
+          <input type="text" id="pPrice" placeholder="e.g. ₦18,500">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="pCategory">
+            <option value="Tops & Sets">Tops & Sets</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Bags & Accessories">Bags & Accessories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Image Filename</label>
+          <input type="text" id="pImage" placeholder="e.g. item16.jpg">
+        </div>
+        <div class="form-group">
+          <label>Sizes (comma-separated)</label>
+          <input type="text" id="pSizes" value="S, M, L, XL">
+        </div>
+        <div class="form-group">
+          <label>Colors (optional, comma-separated)</label>
+          <input type="text" id="pColors" placeholder="Leave blank if none">
+        </div>
+      </div>
+      <button class="btn" onclick="addProduct()">+ Save Piece</button>
+           <h3 style="font-size:1.4rem; color:var(--burgundy); margin:2rem 0 0.85rem;">Saved Backend Products</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="productsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = "/api";
+    let adminPin = sessionStorage.getItem("cbt_admin_pin") || "";
+
+    async function login() {
+      const pin = document.getElementById("pinInput").value.trim();
+      const res = await fetch(`${API_BASE}/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin })
+      });
+
+      if (res.ok) {
+        adminPin = pin;
+        sessionStorage.setItem("cbt_admin_pin", pin);
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("loginError").style.display = "none";
+        loadOrders();
+        loadProducts();
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem("cbt_admin_pin");
+      location.reload();
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("ordersTab").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("productsTab").style.display = tab === "products" ? "block" : "none";
+    }
+
+    async function loadOrders() {
+      const res = await fetch(`${API_BASE}/orders`, {
+        headers: { "x-admin-pin": adminPin }
+      });
+      if (!res.ok) return;
+      const { orders } = await res.json();
+
+      document.getElementById("statTotal").textContent = orders.length;
+      document.getElementById("statPending").textContent = orders.filter(o => o.status === "Pending").length;
+      document.getElementById("statConfirmed").textContent = orders.filter(o => o.status === "Confirmed" || o.status === "In Progress").length;
+      document.getElementById("statDelivered").textContent = orders.filter(o => o.status === "Delivered").length;
+
+      const tbody = document.getElementById("ordersBody");
+      if (!orders.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No orders logged yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(o => `
+        <tr>
+          <td><strong>${o.orderId}</strong></td>
+          <td>${o.productName}</td>
+          <td>${o.price}</td>
+          <td>${o.color ? o.color + " • " : ""}${o.size}</td>
+          <td>${new Date(o.createdAt).toLocaleDateString()}</td>
+          <td>
+            <select class="status-select" onchange="updateStatus('${o.orderId}', this.value)">
+              ${["Pending", "Confirmed", "In Progress", "Delivered"].map(st => `
+                <option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>
+              `).join("")}
+            </select>
+          </td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="deleteOrder('${o.orderId}')">Delete</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function updateStatus(orderId, status) {
+      await fetch(`${API_BASE}/orders/${orderId}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pin": adminPin
+        },
+        body: JSON.stringify({ status })
+      });
+      loadOrders();
+    }
+
+    async function deleteOrder(orderId) {
+      if (!confirm("Remove this order log?")) return;
+      await fetch(`${API_BASE}/orders/${orderId}`, {
+        method: "DELETE",
+        headers: { "x-admin-pin": adminPin }
+      });
+      loadOrders();
+    }
+
+    async function loadProducts() {
+      const res = await fetch(`${API_BASE}/products`);
+      const { products } = await res.json();
+      const tbody = document.getElementById("productsBody");
+      if (!products.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No backend products added yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.price}</td>
+          <td>${p.category}</td>
+          <td>${p.image}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="deleteProduct('${p.id}')">Remove</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function addProduct() {
+      const name = document.getElementById("pName").value.trim();
+      const price = document.getElementById("pPrice").value.trim();
+      const category = document.getElementById("pCategory").value;
+      const image = document.getElementById("pImage").value.trim() || "item1.jpg";
+      const sizes = document.getElementById("pSizes").value.split(",").map(s => s.trim()).filter(Boolean);
+      const colorsRaw = document.getElementById("pColors").value.trim();
+      const colors = colorsRaw ? colorsRaw.split(",").map(c => c.trim()).filter(Boolean) : [];
+
+      if (!name || !price) return alert("Please enter both product name and price.");
+
+      const res = await fetch(`${API_BASE}/products`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-pin": adminPin
+        },
+        body: JSON.stringify({ name, price, category, image, sizes, colors })
+      });
+
+      if (res.ok) {
+        document.getElementById("pName").value = "";
+        document.getElementById("pPrice").value = "";
+        document.getElementById("pImage").value = "";
+        document.getElementById("pColors").value = "";
+        loadProducts();
+      }
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("Delete this product?")) return;
+      await fetch(`${API_BASE}/products/${id}`, {
+        method: "DELETE",
+        headers: { "x-admin-pin": adminPin }
+      });
+      loadProducts();
+    }
+
+    // Auto-unlock if PIN already saved in session
+    if (adminPin) {
+      fetch(`${API_BASE}/admin/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin: adminPin })
+      }).then(res => {
+        if (res.ok) {
+          document.getElementById("loginScreen").style.display = "none";
+          loadOrders();
+          loadProducts();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

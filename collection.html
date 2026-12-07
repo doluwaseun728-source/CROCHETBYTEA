@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection — CROCHETBYTEA | Crocheting Life Into You</title>
+
+  <!-- Google Fonts: Luxury Editorial Serif + Clean Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       BRAND VARIABLES & RESET
+       ========================================= */
+    :root {
+      --cream: #FAF5EE;
+      --cream-dark: #F0E6D8;
+      --burgundy: #5C0A1A;
+      --burgundy-deep: #3D0510;
+      --burgundy-light: #801328;
+      --gold: #C59B5F;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1EBE5D;
+      --text-dark: #2B070E;
+      --text-muted: #6E474E;
+      --white: #FFFFFF;
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    /* =========================================
+       NAVIGATION
+       ========================================= */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(250, 245, 238, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(92, 10, 26, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--burgundy);
+    }
+
+    .brand-logo-nav img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--burgundy);
+    }
+
+    .brand-logo-nav span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--burgundy);
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1.5px;
+      background-color: var(--burgundy);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--burgundy);
+      color: var(--cream);
+      padding: 0.65rem 1.35rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+      border: 1px solid var(--burgundy);
+    }
+
+    .nav-cta:hover {
+      background: transparent;
+      color: var(--burgundy);
+    }
+
+    /* =========================================
+       COLLECTION HERO BANNER
+       ========================================= */
+    .collection-hero {
+      padding: 8.5rem 1.5rem 3.5rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 0%, rgba(197, 155, 95, 0.16), transparent 65%);
+      border-bottom: 1px solid rgba(92, 10, 26, 0.08);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .collection-hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--burgundy);
+      margin-bottom: 0.85rem;
+    }
+
+    .collection-hero h1 em {
+      font-style: italic;
+      color: var(--burgundy-light);
+      font-weight: 500;
+    }
+
+    .collection-hero p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.25rem;
+      font-size: 1.02rem;
+    }
+
+    /* =========================================
+       FILTER & SEARCH CONTROLS
+       ========================================= */
+    .controls-bar {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(92, 10, 26, 0.22);
+      color: var(--burgundy);
+      padding: 0.55rem 1.2rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--burgundy);
+      background: rgba(92, 10, 26, 0.05);
+    }
+
+    .filter-btn.active {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--burgundy);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+      flex-grow: 1;
+      max-width: 340px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.65rem 1.1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(92, 10, 26, 0.22);
+      background: var(--white);
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--burgundy);
+    }
+
+    /* =========================================
+       PRODUCTS GRID (15 ITEMS)
+       ========================================= */
+    .catalog-section {
+      padding: 3.5rem 1.5rem 6.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(92, 10, 26, 0.09);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px rgba(92, 10, 26, 0.04);
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 20px 42px rgba(92, 10, 26, 0.12);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      background: var(--cream-dark);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(250, 245, 238, 0.94);
+      color: var(--burgundy);
+      padding: 0.28rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(43, 7, 14, 0.72);
+      color: var(--cream);
+      padding: 0.25rem 0.65rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .product-img-wrap:hover .zoom-hint {
+      opacity: 1;
+    }
+
+    .product-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .product-price {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--burgundy);
+      background: rgba(92, 10, 26, 0.07);
+      padding: 0.25rem 0.7rem;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .option-group {
+      margin-bottom: 0.9rem;
+    }
+
+    .option-label {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .option-pill {
+      border: 1px solid rgba(92, 10, 26, 0.22);
+      background: transparent;
+      color: var(--text-dark);
+      padding: 0.28rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option-pill:hover {
+      border-color: var(--burgundy);
+    }
+
+    .option-pill.active {
+      background: var(--burgundy);
+      color: var(--cream);
+      border-color: var(--burgundy);
+      font-weight: 500;
+    }
+
+    /* WHATSAPP ORDER BUTTON WITH CRISP SVG ICON */
+    .order-btn {
+      margin-top: auto;
+      width: 100%;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: none;
+      padding: 0.88rem 1rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      transition: var(--transition);
+    }
+
+    .order-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: var(--whatsapp);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .order-btn:hover {
+      background: var(--burgundy-deep);
+    }
+
+    .order-btn:hover svg {
+      transform: scale(1.12);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    /* =========================================
+       IMAGE LIGHTBOX MODAL
+       ========================================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 3, 8, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+      background: var(--cream);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-content img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-caption {
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--cream);
+      color: var(--burgundy);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    /* =========================================
+       FLOATING WHATSAPP BUTTON
+       ========================================= */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background: var(--whatsapp);
+      color: var(--white);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.35);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .floating-wa:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-4px) scale(1.05);
+    }
+
+    .floating-wa svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--white);
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    footer {
+      background: var(--burgundy-deep);
+      color: var(--cream);
+      padding: 4rem 1.5rem 2.25rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+    }
+
+    .footer-details {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem 2.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-details a {
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-details a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(250, 245, 238, 0.12);
+      padding-top: 1.5rem;
+      font-size: 0.82rem;
+      color: rgba(250, 245, 238, 0.65);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo-nav">
+        <img src="logo.jpg" alt="CROCHETBYTEA Logo">
+        <span>CROCHETBYTEA</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#story">Our Story</a></li>
+        <li><a href="collection.html" class="active">Collection (15)</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="https://wa.me/2348129867747?text=Hello%20CROCHETBYTEA!%20I%20would%20love%20to%20request%20a%20custom%20crochet%20order." target="_blank" class="nav-cta">
+        Custom Order
+      </a>
+    </div>
+  </header>
+
+  <!-- COLLECTION HEADER & FILTERS -->
+  <section class="collection-hero">
+    <span class="hero-tag">🦋 Handcrafted in Ibadan</span>
+    <h1>The Full <em>Collection</em></h1>
+    <p>Browse all 15 thoughtfully handcrafted pieces. Pick your preferred color and size, then tap the WhatsApp button to send your order straight to us.</p>
+
+    <div class="controls-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button type="button" class="filter-btn active" data-category="All">All Pieces (15)</button>
+        <button type="button" class="filter-btn" data-category="Tops & Sets">Tops & Sets</button>
+        <button type="button" class="filter-btn" data-category="Dresses">Dresses</button>
+        <button type="button" class="filter-btn" data-category="Bags & Accessories">Bags & Accessories</button>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search crochet pieces..." aria-label="Search crochet pieces">
+      </div>
+    </div>
+  </section>
+  <!-- 15-PRODUCT CATALOG -->
+  <main class="catalog-section">
+    <div class="results-meta">
+      <span id="itemCount">Showing 15 handcrafted pieces</span>
+      <span>Tap any photo to zoom</span>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="empty-state" id="emptyState">
+      <h3>No matching pieces found</h3>
+      <p>Try clearing your search or switching back to "All Pieces".</p>
+    </div>
+  </main>
+
+  <!-- IMAGE LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" onclick="forceCloseLightbox()" aria-label="Close preview">&times;</button>
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption">
+        <span id="lightboxTitle"></span>
+        <span id="lightboxPrice"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING WHATSAPP QUICK-CHAT -->
+  <a href="https://wa.me/2348129867747?text=Hello%20CROCHETBYTEA!%20%F0%9F%A6%8B%F0%9F%A7%B6%20I%20am%20browsing%20your%20collection%20and%20have%20a%20question." target="_blank" class="floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.584-1.682a12.74 12.74 0 0 0 6.22 1.622h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.38h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.908.998 1.044-3.81-.252-.402a10.568 10.568 0 0 1-1.622-5.656c0-5.868 4.774-10.642 10.644-10.642 2.842 0 5.514 1.108 7.522 3.118a10.573 10.573 0 0 1 3.114 7.528c0 5.868-4.774 10.642-10.642 10.642zm5.838-7.97c-.32-.16-1.894-.934-2.188-1.042-.294-.106-.508-.16-.722.16-.214.32-.828 1.042-1.014 1.256-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.85-1.596-1.898-1.782-2.218-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.108-.214.054-.4-.026-.56-.08-.16-.722-1.738-.988-2.38-.26-.624-.524-.54-.722-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.674s1.148 3.102 1.308 3.316c.16.214 2.26 3.45 5.474 4.838.764.33 1.362.528 1.826.676.768.244 1.466.21 2.018.128.616-.092 1.894-.774 2.162-1.522.266-.748.266-1.39.186-1.522-.08-.134-.294-.214-.614-.374z"/>
+    </svg>
+  </a>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-brand">CROCHETBYTEA 🦋🧶</div>
+    <div class="footer-tagline">Crocheting life into you 🤍</div>
+
+    <div class="footer-details">
+      <a href="https://wa.me/2348129867747" target="_blank">📱 WhatsApp: 08129867747</a>
+      <a href="https://www.snapchat.com/add/crochetbytea" target="_blank">👻 Snapchat: crochetbytea</a>
+      <span>📍 Ibadan, Nigeria</span>
+    </div>
+
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> CROCHETBYTEA. Handcrafted with love.
+    </div>
+  </footer>
+
+  <!-- EMBEDDED JAVASCRIPT -->
+  <script>
+    const WHATSAPP_NUMBER = "2348129867747";
+
+    // Crisp WhatsApp SVG Icon used inside every product card button
+    const WHATSAPP_ICON_SVG = `
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.2 28.8l6.584-1.682a12.74 12.74 0 0 0 6.22 1.622h.006c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.636-3.75-9.054A12.716 12.716 0 0 0 16.004 3.2zm0 23.38h-.004a10.6 10.6 0 0 1-5.404-1.48l-.388-.23-3.908.998 1.044-3.81-.252-.402a10.568 10.568 0 0 1-1.622-5.656c0-5.868 4.774-10.642 10.644-10.642 2.842 0 5.514 1.108 7.522 3.118a10.573 10.573 0 0 1 3.114 7.528c0 5.868-4.774 10.642-10.642 10.642zm5.838-7.97c-.32-.16-1.894-.934-2.188-1.042-.294-.106-.508-.16-.722.16-.214.32-.828 1.042-1.014 1.256-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.85-1.596-1.898-1.782-2.218-.186-.32-.02-.494.14-.652.144-.144.32-.374.48-.56.16-.188.214-.32.32-.534.108-.214.054-.4-.026-.56-.08-.16-.722-1.738-.988-2.38-.26-.624-.524-.54-.722-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.122 1.096-1.122 2.674s1.148 3.102 1.308 3.316c.16.214 2.26 3.45 5.474 4.838.764.33 1.362.528 1.826.676.768.244 1.466.21 2.018.128.616-.092 1.894-.774 2.162-1.522.266-.748.266-1.39.186-1.522-.08-.134-.294-.214-.614-.374z"/>
+      </svg>
+    `;
+
+    // =========================================================================
+    // 15 PRODUCT SLOTS — UPDATE IMAGE FILENAMES, NAMES, PRICES, COLORS & SIZES
+    // =========================================================================
+    const products = [
+      {
+        id: 1,
+        name: "Granny Beanie",
+        price: "₦15,000",
+        category: "Tops & Sets",
+        badge: "Made to Order",
+        image: "product1.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 2,
+        name: "Bare slouchy beanie",
+        price: "₦10,000",
+        category: "Tops & Sets",
+        badge: "Made to Order",
+        image: "product2.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 3,
+        name: "Headband",
+        price: "3 for ₦6,500",
+        category: "Dresses",
+        badge: "Made to Order",
+        image: "product3.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 4,
+        name: "Ruffles on slippers",
+        price: "₦10,000-15,000",
+        category: "Accessories",
+        badge: "Made to Order",
+        image: "product4.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 5,
+        name: "Bloomers short",
+        price: "₦15,000",
+        category: "Tops & Sets",
+        badge: "Made to order",
+        image: "product5.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 6,
+        name: "Scrunchie",
+        price: "3 for #5,000",
+        category: "Dresses",
+        badge: "Made to Order",
+        image: "product6.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 7,
+        name: "Tiara's short",
+        price: "₦10,000",
+        category: "Tops & Sets",
+        badge: "Made to Order",
+        image: "item7.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 8,
+        name: "Ruffles socks",
+        price: "₦7,000",
+        category: "Accessories",
+        badge: "Made to Order",
+        image: "product8.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 9,
+        name: "Donut bags",
+        price: "₦16,000",
+        category: "Tops & Sets",
+        badge: "Made to Order",
+        image: "product9.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 10,
+        name: "Top & Short",
+        price: "₦20,000 for 2 pieces" ,
+        category: "Dresses",
+        badge: "Made to Order",
+        image: "product10.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 11,
+        name: "Ruffles bag",
+        price: "₦10,000",
+        category: "Tops & Sets",
+        badge: "Made to Order",
+        image: "product11.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 12,
+        name: "Tote bag",
+        price: "₦15,000",
+        category: "Bags & Accessories",
+        badge: "Made to Order",
+        image: "product12.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 13,
+        name: "Bare slouchy beanie",
+        price: "₦10,000",
+        category: "Tops & Sets",
+        badge: "Made to Order",
+        image: "product13.jpg",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      
+    ];
+
+    let activeCategory = "All";
+    let searchQuery = "";
+
+    const productsGrid = document.getElementById("productsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const itemCount = document.getElementById("itemCount");
+
+    function renderProducts() {
+  const filtered = products.filter(product => {
+    const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  itemCount.textContent = `Showing ${filtered.length} handcrafted ${filtered.length === 1 ? 'piece' : 'pieces'}`;
+
+  if (filtered.length === 0) {
+    productsGrid.innerHTML = "";
+    emptyState.style.display = "block";
+    return;
+  }
+
+  emptyState.style.display = "none";
+
+  productsGrid.innerHTML = filtered.map(product => {
+    const hasColors = Array.isArray(product.colors) && product.colors.length > 0;
+    const sizesList = Array.isArray(product.sizes) && product.sizes.length > 0 ? product.sizes : ["Standard"];
+
+    return `
+      <article class="product-card" data-id="${product.id}">
+        <div class="product-img-wrap" onclick="openLightbox(${product.id})">
+          <span class="product-badge">${product.badge || "Handcrafted"}</span>
+          <img src="${product.image}" alt="${product.name}" loading="lazy">
+          <span class="zoom-hint">🔍 Zoom</span>
+        </div>
+        <div class="product-body">
+          <div class="product-top">
+            <h3 class="product-name">${product.name}</h3>
+            <span class="product-price">${product.price}</span>
+          </div>
+
+          ${hasColors ? `
+            <div class="option-group">
+              <span class="option-label">Available Colors</span>
+              <div class="pill-group" data-type="color">
+                ${product.colors.map((color, index) => `
+                  <button type="button" class="option-pill ${index === 0 ? 'active' : ''}" data-value="${color}">
+                    ${color}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="option-group">
+            <span class="option-label">Available Sizes</span>
+            <div class="pill-group" data-type="size">
+              ${sizesList.map((size, index) => `
+                <button type="button" class="option-pill ${index === 0 ? 'active' : ''}" data-value="${size}">
+                  ${size}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button type="button" class="order-btn" onclick="orderViaWhatsApp(${product.id})">
+            ${WHATSAPP_ICON_SVG}
+            <span>Order on WhatsApp</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  attachPillListeners();
+}
+
+    function attachPillListeners() {
+      document.querySelectorAll(".pill-group").forEach(group => {
+        group.addEventListener("click", (e) => {
+          if (e.target.classList.contains("option-pill")) {
+            group.querySelectorAll(".option-pill").forEach(btn => btn.classList.remove("active"));
+            e.target.classList.add("active");
+          }
+        });
+      });
+    }
+
+    function orderViaWhatsApp(productId) {
+  const product = products.find(p => p.id === productId);
+  const card = document.querySelector(`.product-card[data-id="${productId}"]`);
+
+  const selectedColorEl = card.querySelector('[data-type="color"] .option-pill.active');
+  const selectedSize = card.querySelector('[data-type="size"] .option-pill.active')?.dataset.value || "Default";
+
+  const colorLine = selectedColorEl ? `%0A• *Color:* ${selectedColorEl.dataset.value}` : "";
+
+  const message = `Hello CROCHETBYTEA! 🦋🧶%0A%0AI would like to order from your collection:%0A• *Item:* ${product.name}%0A• *Price:* ${product.price}${colorLine}%0A• *Size:* ${selectedSize}%0A%0APlease let me know how to proceed with payment and delivery!`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+}
+
+    // Filter Tabs
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      if (e.target.classList.contains("filter-btn")) {
+        document.querySelectorAll(".filter-btn").forEach(btn => btn.classList.remove("active"));
+        e.target.classList.add("active");
+        activeCategory = e.target.dataset.category;
+        renderProducts();
+      }
+    });
+
+    // Live Search
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Lightbox Functions
+    function openLightbox(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      document.getElementById("lightboxImg").src = product.image;
+      document.getElementById("lightboxImg").alt = product.name;
+      document.getElementById("lightboxTitle").textContent = product.name;
+      document.getElementById("lightboxPrice").textContent = product.price;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox") {
+        forceCloseLightbox();
+      }
+    }
+
+    function forceCloseLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    // Initialize
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+  </script>
+</body>
+</html>
