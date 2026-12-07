@@ -633,26 +633,72 @@
         max-width: 320px;
       }
     }
+    .mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 5.5rem;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(250, 245, 238, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(92, 10, 26, 0.14);
+    padding: 0.65rem 0.5rem calc(0.65rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px rgba(92, 10, 26, 0.08);
+  }
+
+  .mobile-bottom-nav a {
+    text-decoration: none;
+    color: var(--burgundy);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.35rem 0.65rem;
+    border-radius: 50px;
+  }
+
+  .mobile-bottom-nav a.active {
+    background: var(--burgundy);
+    color: var(--cream);
+  }
+
+  .floating-wa {
+    bottom: 4.75rem;
+  }
+}
   </style>
 </head>
 <body>
     <!-- NAVIGATION -->
   <header>
-    <div class="nav-container">
-      <a href="#" class="brand-logo-nav">
-        <img src="6b270872-225e-4708-8089-12eb77d9347f.jpg" alt="CROCHETBYTEA Logo">
-        <span>CROCHETBYTEA</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#story">Our Story</a></li>
-        <li><a href="#collection">Collection</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="https://wa.me/2348129867747?text=Hello%20Crochetbytea!%20I%20would%20love%20to%20make%20a%20custom%20order." target="_blank" class="nav-cta">
-        Custom Order
-      </a>
-    </div>
-  </header>
+  <div class="nav-container">
+    <a href="#" class="brand-logo-nav">
+      <img src="6b270872-225e-4708-8089-12eb77d9347f.jpg" alt="CROCHETBYTEA">
+      <span>CROCHETBYTEA</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="collection.html">Collection (15)</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="https://wa.me/2348129867747?text=Hello%20Crochetbytea!%20I%20would%20like%20to%20place%20a%20custom%20order." class="nav-cta">
+      Custom Order
+    </a>
+  </div>
+</header>
 
   <!-- HERO SECTION -->
   <section class="hero">
@@ -893,5 +939,11 @@ function orderViaWhatsApp(productId) {
     renderProducts();
     initScrollReveal();
   </script>
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="#story">Story</a>
+    <a href="collection.html">Collection</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </body>
 </html>
