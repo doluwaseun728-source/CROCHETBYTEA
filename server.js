@@ -137,6 +137,11 @@ app.delete("/api/orders/:orderId", requireAdmin, (req, res) => {
   res.json({ message: "Order removed" });
 });
 
-app.listen(PORT, () => {
-  console.log(`CROCHETBYTEA backend running on http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`CROCHETBYTEA backend running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
+
